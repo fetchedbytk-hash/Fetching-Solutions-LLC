@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetching Solutions, LLC - Complete Services</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #8b5cf6;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(31, 41, 55, 0.8), rgba(55, 65, 81, 0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23374151" width="1200" height="600"/><circle cx="200" cy="100" r="50" fill="%236b7280" opacity="0.3"/><circle cx="800" cy="200" r="80" fill="%238b5cf6" opacity="0.2"/><circle cx="1000" cy="400" r="60" fill="%236b7280" opacity="0.3"/><path d="M0,300 Q300,200 600,300 T1200,250" stroke="%238b5cf6" stroke-width="3" fill="none" opacity="0.4"/><circle cx="300" cy="450" r="40" fill="%238b5cf6" opacity="0.2"/></svg>');
+            color: white;
+            text-align: center;
+            padding: 150px 0 100px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #059669, #10b981);
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(45deg, #047857, #059669);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(5, 150, 105, 0.4);
+        }
+
+        .services {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #374151;
+        }
+
+        /* FIXED 2x2 GRID */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #059669;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #059669, #8b5cf6, #10b981);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(45deg, #059669, #8b5cf6);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 15px rgba(5, 150, 105, 0.3);
+        }
+
+        .service-card h3 {
+            color: #374151;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card p {
+            margin-bottom: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .price {
+            font-weight: bold;
+            color: #059669;
+            font-size: 1.2rem;
+        }
+
+        .portfolio {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .category-btn {
+            background: white;
+            color: #374151;
+            border: 2px solid #059669;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            margin: 0.5rem;
+        }
+
+        .category-btn.active {
+            background: #059669;
+            color: white;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .photo-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .photo-info {
+            padding: 1rem;
+            background: white;
+        }
+
+        .photo-category {
+            background: #059669;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive: Switch to single column on smaller screens */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            /* Change to single column on mobile */
+            .services-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+            }
+        }
+
+        /* For medium screens, maintain 2 columns */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <a href="#" class="logo">Fetching Solutions, LLC</a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Your Creative & Lifestyle Solution Provider</h1>
+            <p>We bring creativity and organization to your life with expert crafting, delicious healthy meals, beautiful holiday decorating, and professional organizing services - let us help you create the home and lifestyle you love.</p>
+            <a href="#contact" class="cta-button">Schedule Your Free Consultation</a>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <h2>Our Professional Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">✂️</div>
+                    <h3>Crafting & Sewing</h3>
+                    <p>Custom crafting solutions including sewing, alterations, and crocheting. We also offer tutorials to help you learn new skills and create handcrafted items for sale.</p>
+                    <ul style="text-align: left; margin: 1rem 0;">
+                        <li>Custom Sewing & Alterations</li>
+                        <li>Crocheting Services</li>
+                        <li>Craft Tutorials</li>
+                        <li>Handmade Items for Sale</li>
+                    </ul>
+                    <div class="price">Starting at $25/hour</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🥗</div>
+                    <h3>Cooking & Nutrition</h3>
+                    <p>Healthy meal preparation and cooking instruction specializing in vegan and vegetarian cuisine. Fresh juice preparation and nutritional guidance included.</p>
+                    <ul style="text-align: left; margin: 1rem 0;">
+                        <li>Vegan & Vegetarian Meals</li>
+                        <li>Fresh Juice Preparation</li>
+                        <li>Cooking Tutorials</li>
+                        <li>Meal Planning</li>
+                    </ul>
+                    <div class="price">Starting at $20/meal</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">🎄</div>
+                    <h3>Holiday Decorating</h3>
+                    <p>Let us transform your home or business for the holidays! Professional installation and removal of decorations for Christmas, Halloween, and other special occasions.</p>
+                    <ul style="text-align: left; margin: 1rem 0;">
+                        <li>Christmas Decorating</li>
+                        <li>Holiday Light Installation</li>
+                        <li>Seasonal Decorations</li>
+                        <li>Post-Holiday Removal</li>
+                    </ul>
+                    <div class="price">Starting at $75/project</div>
+                </div>
+
+                <div class="service-card">
+                    <div class="service-icon">📦</div>
+                    <h3>Organization Services</h3>
+                    <p>Transform cluttered spaces into organized, functional areas. We help you declutter, organize, and maintain beautiful, efficient living and working spaces.</p>
+                    <ul style="text-align: left; margin: 1rem 0;">
+                        <li>Home Organization</li>
+                        <li>Closet Organization</li>
+                        <li>Office Organization</li>
+                        <li>Decluttering Services</li>
+                    </ul>
+                    <div class="price">Starting at $30/hour</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio" id="gallery">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: #374151;">Our Work Gallery</h2>
+            <p style="text-align: center; font-size: 1.1rem; color: #666; margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                See the difference we make! Browse our portfolio of completed projects showcasing the quality and care we bring to every service.
+            </p>
+
+            <div style="margin-bottom: 2rem;">
+                <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                    <button class="category-btn active" onclick="showCategory('all')">All Projects</button>
+                    <button class="category-btn" onclick="showCategory('cooking')">Cooking</button>
+                    <button class="category-btn" onclick="showCategory('sewing')">Sewing</button>
+                    <button class="category-btn" onclick="showCategory('crocheting')">Crocheting</button>
+                    <button class="category-btn" onclick="showCategory('holiday')">Holiday Decorating</button>
+                    <button class="category-btn" onclick="showCategory('organizing')">Organization</button>
+                </div>
+            </div>
+
+            <div id="photoGrid" class="photo-grid">
+                <!-- Photos will be inserted here by JavaScript -->
+            </div>
+
+            <div style="text-align: center; margin-top: 3rem;">
+                <p style="color: #666; font-size: 1rem; margin-bottom: 1rem;">Ready to see what we can do for you?</p>
+                <a href="#contact" class="cta-button">Get Your Free Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact" style="padding: 80px 0; background: linear-gradient(135deg, #1f2937 0%, #374151 100%); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">Ready to Get Started?</h2>
+            <p>Contact us today for a free consultation and quote. We're here to help with all your crafting, cooking, holiday decorating, and organizing needs!</p>
+            
+            <div style="display: flex; justify-content: center; gap: 3rem; margin-top: 2rem; flex-wrap: wrap;">
+                <div style="display: flex; align-items: center; gap: 1rem; font-size: 1.1rem;">
+                    <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">📧</div>
+                    <div>
+                        <strong>Email Us</strong><br>
+                        fetchedbytk@gmail.com
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; font-size: 1.1rem;">
+                    <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">📞</div>
+                    <div>
+                        <strong>Call Us</strong><br>
+                        (404) 884-8003
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 1rem; font-size: 1.1rem;">
+                    <div style="width: 50px; height: 50px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">📍</div>
+                    <div>
+                        <strong>Service Area</strong><br>
+                        Albany, GA & 30 Mile Radius
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem;">
+                <a href="mailto:fetchedbytk@gmail.com" class="cta-button">Request Your Free Quote</a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background: #1a1a1a; color: white; text-align: center; padding: 2rem 0;">
+        <div class="container">
+            <p>&copy; 2025 Fetching Solutions, LLC. All rights reserved. | Licensed & Insured | Serving Albany, GA & 30-mile radius</p>
+        </div>
+    </footer>
+
+    <script>
+        // Your photos embedded here - this will include all your uploaded photos
+        var photos = [
+            // Note: In the actual final version, all your uploaded photo data would be embedded here
+            // This is a placeholder - the real version would contain your actual photo data
+        ];
+        
+        var viewFilter = 'all';
+
+        function showCategory(filter) {
+            viewFilter = filter;
+            
+            // Update button styles with proper highlighting
+            var buttons = document.querySelectorAll('.category-btn');
+            for (var i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove('active');
+            }
+            
+            // Add active class to clicked button
+            if (event && event.target) {
+                event.target.classList.add('active');
+            }
+            
+            displayPhotos();
+        }
+
+        function displayPhotos() {
+            var grid = document.getElementById('photoGrid');
+            if (!grid) return;
+
+            var filteredPhotos = viewFilter === 'all' ? photos : photos.filter(function(p) { 
+                return p && p.category === viewFilter; 
+            });
+
+            if (filteredPhotos.length === 0) {
+                var emptyMessage = '';
+                if (viewFilter === 'holiday') {
+                    emptyMessage = '<div style="text-align: center; padding: 4rem 2rem; color: #666; font-size: 1.1rem;"><h3 style="margin-bottom: 1rem;">Holiday Decorating Photos</h3><p style="color: #8b5cf6; font-weight: 600;">Coming Soon!</p><p style="margin-top: 1rem;">We\'re preparing beautiful examples of our holiday decorating work to showcase here.</p></div>';
+                } else if (viewFilter === 'organizing') {
+                    emptyMessage = '<div style="text-align: center; padding: 4rem 2rem; color: #666; font-size: 1.1rem;"><h3 style="margin-bottom: 1rem;">Organization Projects</h3><p style="color: #8b5cf6; font-weight: 600;">Coming Soon!</p><p style="margin-top: 1rem;">We\'re preparing amazing before-and-after organization transformations to share here.</p></div>';
+                } else if (viewFilter === 'all') {
+                    emptyMessage = '<div style="text-align: center; padding: 4rem 2rem; color: #666; font-size: 1.1rem;"><h3 style="margin-bottom: 1rem;">Our Work Portfolio</h3><p>Browse our completed projects by selecting a category above, or contact us to discuss your next project!</p></div>';
+                } else {
+                    emptyMessage = '<div style="text-align: center; padding: 4rem 2rem; color: #666; font-size: 1.1rem;"><h3 style="margin-bottom: 1rem;">No photos in this category yet</h3><p>Check back soon for examples of our ' + viewFilter + ' work!</p></div>';
+                }
+                grid.innerHTML = emptyMessage;
+                return;
+            }
+
+            var html = '';
+            for (var i = 0; i < filteredPhotos.length; i++) {
+                var photo = filteredPhotos[i];
+                if (photo && photo.src && photo.id) {
+                    html += '<div class="photo-item">';
+                    html += '<img src="' + photo.src + '" alt="' + (photo.name || 'Photo') + '">';
+                    html += '<div class="photo-info">';
+                    html += '<div class="photo-category">' + (photo.category ? photo.category.toUpperCase() : 'UNKNOWN') + '</div>';
+                    html += '</div></div>';
+                }
+            }
+            grid.innerHTML = html;
+        }
+
+        // Initialize display
+        displayPhotos();
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                var target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
